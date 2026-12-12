@@ -194,7 +194,8 @@ p{margin:0}img{max-width:100%;display:block}
 .money .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .money .terms{margin-top:28px;display:grid;gap:14px}
 .money .terms div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,248,236,.14);padding-bottom:12px;font-size:18px}
-.money .terms span:last-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.money .terms span:first-child{flex:1;min-width:0}
+.money .terms span:last-child{flex:none;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .money .note{opacity:.7;font-size:15px;margin-top:18px}
 .calc{background:var(--cream);color:var(--ink);border-radius:36px;padding:clamp(28px,4vw,42px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .calc label{font-weight:600;display:flex;justify-content:space-between;gap:12px}
@@ -212,19 +213,21 @@ p{margin:0}img{max-width:100%;display:block}
 <p class="kick" style="color:var(--y)">Condiciones</p>
 <h2>Simple y claro para ambas partes</h2>
 <div class="terms">
-<div><span>Arancel mensual por niño (8 clases)</span><span>320.000 Gs</span></div>
-<div><span>Para Estudio Bindu (30%)</span><span>96.000 Gs</span></div>
-<div><span>Para Tiny Moves (70%)</span><span>224.000 Gs</span></div>
+<div><span>Arancel mensual por niño (8 clases)</span><span>480.000 Gs</span></div>
+<div><span>Para Estudio Bindu (30%)</span><span>144.000 Gs</span></div>
+<div><span>Para Tiny Moves (70%)</span><span>336.000 Gs</span></div>
+<div><span>Clase suelta</span><span>80.000 Gs</span></div>
+<div><span>Inscripción única (solo materiales)</span><span>150.000 Gs</span></div>
 <div><span>Mínimo para abrir un grupo</span><span>6 niños</span></div>
 </div>
-<p class="note">Si un grupo crece, Tiny Moves suma una asistente, seleccionada y coordinada por Fati.</p>
+<p class="note">El 30% para Estudio Bindu se aplica a las mensualidades y a las clases sueltas. La inscripción es exclusivamente para cubrir los materiales de cada peque: pasaporte, kit de bienvenida y materiales de clase. Si un grupo crece, Tiny Moves suma una asistente, seleccionada y coordinada por Fati.</p>
 </div>
 <div class="calc">
 <label for="kids">Niños inscriptos en total <output id="n">12</output></label>
 <input id="kids" type="range" min="6" max="24" value="12">
 <p class="sub">Ingreso mensual para Estudio Bindu</p>
-<div class="big" id="studio">1.152.000 Gs</div>
-<div class="row"><span>En un año (10 meses de clases)</span><b id="year">11.520.000 Gs</b></div>
+<div class="big" id="studio">1.728.000 Gs</div>
+<div class="row"><span>En un año (10 meses de clases)</span><b id="year">17.280.000 Gs</b></div>
 </div>
 </div>
 </section>
@@ -286,7 +289,7 @@ if(matchMedia('(pointer: fine)').matches&&!still){for(const c of document.queryS
 const STUDIO='Estudio Bindu';
 const fmt=n=>n.toLocaleString('es-PY').replace(/,/g,'.')+' Gs';
 const range=document.getElementById('kids'),out=document.getElementById('n'),st=document.getElementById('studio'),yr=document.getElementById('year');
-const calc=()=>{const n=+range.value;out.textContent=n;st.textContent=fmt(n*96000);yr.textContent=fmt(n*96000*10);};
+const calc=()=>{const n=+range.value;out.textContent=n;st.textContent=fmt(n*144000);yr.textContent=fmt(n*144000*10);};
 range.addEventListener('input',calc);calc();
 const chosen=document.getElementById('chosen'),wa=document.getElementById('waPick');
 const setWa=(d,t)=>{chosen.textContent=d+', por la '+t;wa.href='https://wa.me/595982728068?text='+encodeURIComponent('¡Hola Fati! Desde '+STUDIO+' nos interesa Tiny Moves los '+d.toLowerCase()+' por la '+t+'.');};
